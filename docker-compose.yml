@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: chat_admin
+      POSTGRES_DB: chat_admin
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "chat_admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+volumes:
+  pgdata:
