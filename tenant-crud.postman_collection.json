@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "gin-tenant-crud-v4 API",
+    "_postman_id": "e4c7c8d2-1234-4a5b-9abc-000000000001",
+    "description": "Postman collection for gin-tenant-crud-v4 (regions, tenants, tenant API keys).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Regions",
+      "item": [
+        {
+          "name": "List regions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/regions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "regions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get region by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/regions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "regions",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create region",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/regions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "regions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ap-southeast-1\",\n  \"db_name\": \"tenant_db_1\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update region",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/regions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "regions",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ap-southeast-1-updated\",\n  \"db_name\": \"tenant_db_1\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete region",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/regions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "regions",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tenants",
+      "item": [
+        {
+          "name": "List tenants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get tenant by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants/:tenant_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants",
+                ":tenant_id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create tenant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"region_id\": \"REPLACE_REGION_ID\",\n  \"app_name\": \"my-app\",\n  \"schema_name\": \"tenant_a\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update tenant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants/:tenant_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants",
+                ":tenant_id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"region_id\": \"REPLACE_REGION_ID\",\n  \"app_name\": \"my-app-updated\",\n  \"schema_name\": \"tenant_a\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete tenant",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants/:tenant_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants",
+                ":tenant_id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tenant API Keys",
+      "item": [
+        {
+          "name": "List tenant API keys",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants/:tenant_id/api-keys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants",
+                ":tenant_id",
+                "api-keys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create tenant API key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants/:tenant_id/api-keys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants",
+                ":tenant_id",
+                "api-keys"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_token\": \"some-secret-token\",\n  \"enable\": true\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete tenant API key",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tenants/:tenant_id/api-keys/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tenants",
+                ":tenant_id",
+                "api-keys",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api"
+    }
+  ]
+}
